@@ -27,7 +27,7 @@
 
 ## 🎯 Problema
 
-No suporte de TI nível 1, a maioria dos chamados já tem solução documentada. O problema é encontrá-la: o usuário escreve *"deixei meu notebook no táxi"* e o artigo se chama *"Notebook perdido ou roubado"*. Uma busca por palavras não liga uma coisa à outra, e o analista perde tempo procurando ou escala chamados que poderiam ser resolvidos na hora.
+No suporte de TI nível 1, a maioria dos chamados já tem solução documentada. O problema é encontrá-la: o usuário escreve *"errei a senha muitas vezes e agora estou travado"* e o artigo se chama *"Conta bloqueada após várias tentativas de login"*. Uma busca por palavras não liga uma coisa à outra, e o analista perde tempo procurando ou escala chamados que poderiam ser resolvidos na hora.
 
 Usar um chatbot genérico também não resolve: ele pode **inventar** um procedimento que não existe na empresa.
 
@@ -38,7 +38,7 @@ Um assistente que aplica **RAG** (*Retrieval-Augmented Generation*): primeiro re
 **O que o projeto faz**
 - **Busca semântica com embeddings:** encontra o artigo pelo significado da pergunta, não pelas palavras exatas
 - **Comparação com uma linha de base** (TF-IDF, busca por palavras), medida com perguntas de teste
-- **Resposta com fonte:** todo retorno indica o artigo usado, ex.: `[KB020]`
+- **Resposta com fonte:** todo retorno indica o artigo usado, ex.: `[KB002]`
 - **Sabe dizer "não sei":** abaixo de um nível mínimo de similaridade, orienta a abrir chamado em vez de arriscar
 - **Dois geradores:** extrativo (sem LLM, offline e sem custo) ou **Gemini** (LLM redige a resposta usando só os trechos recuperados)
 - **Agrupamento não supervisionado** (K-Means) dos artigos por tema, comparado com as categorias reais
@@ -89,22 +89,41 @@ flowchart LR
 | Motor | Acerto@1 | Acerto@3 | MRR |
 |---|---|---|---|
 | TF-IDF (busca por palavras) | 58% | 67% | 0,637 |
-| Embeddings (busca por significado) | [ ] | [ ] | [ ] |
-
-<!-- Preencha rodando: python -m assistente_ti avaliar --motor tfidf --motor embeddings -->
+| Embeddings (busca por significado) | **67%** | **96%** | **0,799** |
 
 - **Acerto@1:** o artigo certo veio em 1º lugar.
 - **Acerto@3:** o artigo certo está entre os 3 primeiros.
 - **MRR:** média de 1/posição do artigo certo (1,0 = sempre em 1º).
 
-**Exemplos em que a busca por palavras falha:** *"o portátil não dá sinal de vida"*, *"conectei a segunda tela e ela continua apagada"*, *"apaguei sem querer uma planilha importante"*.
+Com embeddings, o artigo certo aparece entre os 3 primeiros em **23 de 24 perguntas** (contra 16 com TF-IDF), e o MRR sobe **25%**.
+
+**Posição do artigo certo, pergunta a pergunta (exemplos):**
+
+| Pergunta do usuário | Artigo esperado | TF-IDF | Embeddings |
+|---|---|---|---|
+| errei a senha muitas vezes e agora estou travado | Conta bloqueada | ❌ não achou | ✅ 1º |
+| a máquina está demorando demais para abrir qualquer coisa | Computador lento | ❌ não achou | ✅ 1º |
+| o aplicativo fecha do nada quando estou trabalhando | Programa trava ou fecha sozinho | ❌ não achou | ✅ 1º |
+| comecei hoje na empresa, o que faço para entrar no sistema | Novo colaborador: primeiro acesso | ❌ não achou | ✅ 1º |
+| quanto tempo demora para resolverem meu problema | Prioridade e prazo dos chamados | 5º | 2º |
+| a conexão está muito ruim durante as chamadas de vídeo | Internet lenta ou Wi-Fi caindo | ✅ 1º | 2º |
 
 **Agrupamento (K-Means, k = 8):**
 
-| Motor | ARI vs. categorias reais |
-|---|---|
-| TF-IDF | [ ] |
-| Embeddings | [ ] |
+| Motor | Silhueta | ARI vs. categorias reais |
+|---|---|---|
+| TF-IDF | 0,014 | 0,179 |
+| Embeddings | **0,110** | **0,375** |
+
+Com embeddings, os grupos ficam duas vezes mais parecidos com as categorias reais. Alguns grupos fazem sentido mesmo "errando" a categoria: *phishing* e *notebook perdido* caíram junto com *senha* e *conta bloqueada*, todos temas de segurança da conta.
+
+### Limitações observadas
+
+- **"deixei meu notebook no táxi"** trouxe *"Notebook não liga"* em 1º e o artigo certo (*"Notebook perdido ou roubado"*) só em 2º. O modelo se apoiou na palavra "notebook" e não captou que "deixar no táxi" significa perda. Como o gerador extrativo usa o 1º resultado, **a resposta final saiu errada**.
+- **"apaguei sem querer uma planilha importante, dá para trazer de volta?"** não encontrou *"Recuperar arquivo apagado"* em nenhum dos dois motores.
+- Em 2 perguntas, a busca por palavras foi melhor (1º lugar contra 2º).
+
+Esses casos mostram que a busca semântica sozinha não basta, e motivam os próximos passos: busca híbrida, reranking e um LLM que leia os 3 primeiros trechos, e não só o 1º.
 
 ## 📁 Estrutura do projeto
 
@@ -142,7 +161,7 @@ pip install -e ".[embeddings,web,dev]"
 
 ```bash
 # Perguntar
-python -m assistente_ti perguntar "deixei meu notebook no táxi" --motor embeddings
+python -m assistente_ti perguntar "errei a senha muitas vezes e agora estou travado" --motor embeddings
 
 # Comparar os motores
 python -m assistente_ti avaliar --motor tfidf --motor embeddings --detalhes
@@ -184,7 +203,8 @@ Antes de rodar, carregue as variáveis do `.env` no terminal, ou defina `GEMINI_
 ## 🗺️ Próximos passos
 
 - [ ] Banco vetorial (Chroma ou pgvector) para bases maiores
-- [ ] Busca híbrida (TF-IDF + embeddings) e reranking
+- [ ] Busca híbrida (TF-IDF + embeddings) e reranking com cross-encoder, para corrigir casos como o do táxi
+- [ ] Mais perguntas de avaliação (24 é pouco para conclusões estatísticas)
 - [ ] Avaliação automática da resposta gerada, além da busca
 - [ ] Histórico de conversa para perguntas de acompanhamento
 
