@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assistente-ti-rag"
+version = "0.1.0"
+description = "Assistente de suporte de TI com busca semântica, agrupamento e RAG"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Maria Eduarda Ferreira Santos" }]
+dependencies = ["numpy>=1.24", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=3.0"]
+llm = ["google-genai>=1.0"]
+web = ["streamlit>=1.50"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
