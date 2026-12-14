@@ -1,0 +1,146 @@
+[
+  {
+    "id": "KB001",
+    "titulo": "Redefinir senha de rede expirada",
+    "categoria": "Acesso e senhas",
+    "texto": "A senha de rede expira a cada 90 dias. Quando ela vence, o computador mostra a mensagem 'Sua senha expirou e deve ser alterada' na tela de login.\n\nPara trocar a senha, pressione Ctrl+Alt+Del e escolha 'Alterar uma senha'. Digite a senha atual e a nova senha duas vezes. A nova senha precisa ter no mínimo 12 caracteres, com letra maiúscula, letra minúscula e número, e não pode repetir as últimas 5 senhas.\n\nSe você está fora da empresa, conecte primeiro a VPN e depois faça a troca. Sem a VPN, o computador não consegue falar com o servidor e a senha nova não é aceita."
+  },
+  {
+    "id": "KB002",
+    "titulo": "Conta bloqueada após várias tentativas de login",
+    "categoria": "Acesso e senhas",
+    "texto": "Depois de 5 tentativas erradas de senha em 15 minutos, a conta é bloqueada automaticamente por segurança. A mensagem exibida é 'A conta referenciada está bloqueada e não pode ser usada'.\n\nO desbloqueio automático acontece após 30 minutos. Se for urgente, o usuário pode usar o portal de autoatendimento de senhas, confirmar a identidade pelo código enviado ao celular cadastrado e desbloquear a conta na hora.\n\nUma causa comum de bloqueio repetido é a senha antiga salva no celular, no Outlook ou em unidades de rede mapeadas. Depois de trocar a senha, atualize-a em todos os dispositivos."
+  },
+  {
+    "id": "KB003",
+    "titulo": "Configurar autenticação em dois fatores (MFA)",
+    "categoria": "Acesso e senhas",
+    "texto": "Todos os colaboradores precisam usar autenticação em dois fatores para acessar e-mail e sistemas pela internet.\n\nInstale o aplicativo autenticador no celular. No computador, acesse o portal de segurança da conta, escolha 'Adicionar método de entrada', selecione 'Aplicativo autenticador' e leia o QR Code com o celular. Confirme digitando o código de 6 dígitos que aparece no aplicativo.\n\nSe você trocou de celular e perdeu o acesso ao aplicativo, abra um chamado para a equipe de TI redefinir o MFA. Por segurança, essa redefinição exige confirmação de identidade pelo gestor."
+  },
+  {
+    "id": "KB004",
+    "titulo": "VPN não conecta fora da empresa",
+    "categoria": "Rede e VPN",
+    "texto": "A VPN permite acessar sistemas internos quando você está em casa ou viajando.\n\nSe a conexão falhar, confira primeiro se a internet funciona abrindo um site qualquer. Depois verifique se a data e a hora do computador estão corretas, porque relógio errado invalida o certificado da VPN.\n\nRedes públicas de hotéis e aeroportos às vezes bloqueiam a VPN. Teste usando o celular como roteador. Se o erro 'certificado inválido' continuar, reinicie o computador conectado à rede da empresa pelo menos uma vez por mês, para que o certificado seja renovado."
+  },
+  {
+    "id": "KB005",
+    "titulo": "Internet lenta ou Wi-Fi caindo",
+    "categoria": "Rede e VPN",
+    "texto": "Quando a conexão está lenta, teste a velocidade em outro dispositivo na mesma rede para descobrir se o problema é do computador ou da rede.\n\nNo escritório, prefira a rede corporativa e não a rede de visitantes, que tem limite de banda. Desligue e ligue o Wi-Fi do notebook e esqueça a rede para conectar de novo se o problema persistir.\n\nChamadas de vídeo e sincronização de arquivos ao mesmo tempo consomem muita banda. Pause a sincronização do OneDrive durante reuniões importantes. Se várias pessoas da mesma área relatarem lentidão, abra um chamado informando o andar e a sala."
+  },
+  {
+    "id": "KB006",
+    "titulo": "Acessar pasta compartilhada da rede",
+    "categoria": "Rede e VPN",
+    "texto": "As pastas compartilhadas de cada departamento ficam no servidor de arquivos. Para acessar, abra o Explorador de Arquivos e digite o caminho informado pelo seu gestor na barra de endereço.\n\nSe aparecer 'Acesso negado', você ainda não tem permissão. O pedido de acesso deve ser aprovado pelo responsável pela pasta, normalmente o gestor da área, e depois aberto como chamado.\n\nFora da empresa, a pasta só abre com a VPN conectada. Se a unidade mapeada aparecer com um X vermelho, conecte a VPN e clique duas vezes nela para reconectar."
+  },
+  {
+    "id": "KB007",
+    "titulo": "Outlook não envia ou não recebe e-mails",
+    "categoria": "E-mail",
+    "texto": "Confira o canto inferior do Outlook. Se aparecer 'Trabalhando offline', vá em Enviar/Receber e desative a opção 'Trabalhar offline'.\n\nMensagens presas na Caixa de Saída geralmente têm anexo grande demais. O limite de anexo é de 25 MB. Para arquivos maiores, compartilhe um link do OneDrive em vez de anexar.\n\nSe a caixa de correio estiver cheia, o Outlook para de enviar. Esvazie a pasta Itens Excluídos e arquive mensagens antigas. Como teste, acesse o e-mail pelo navegador: se funcionar lá, o problema está no Outlook do computador, e reparar o perfil costuma resolver."
+  },
+  {
+    "id": "KB008",
+    "titulo": "Caixa de correio cheia",
+    "categoria": "E-mail",
+    "texto": "Cada caixa de correio tem 50 GB. Ao atingir 90% do limite, o usuário recebe um aviso, e com 100% não consegue mais enviar mensagens.\n\nPara liberar espaço, ordene as mensagens por tamanho e apague ou salve em outro lugar os anexos grandes. Esvazie também a pasta Itens Excluídos, porque ela conta no limite.\n\nA caixa de arquivo morto online pode ser habilitada pela TI para guardar mensagens antigas sem ocupar a caixa principal. Abra um chamado pedindo a ativação do arquivo morto."
+  },
+  {
+    "id": "KB009",
+    "titulo": "Identificar e reportar e-mail de phishing",
+    "categoria": "Segurança",
+    "texto": "Phishing é uma mensagem falsa que tenta roubar senhas ou instalar programas maliciosos. Desconfie de e-mails com urgência exagerada, remetente parecido com um conhecido mas com o endereço diferente, links encurtados e pedidos de senha ou de pagamento.\n\nNunca digite sua senha em uma página aberta por link de e-mail. Passe o mouse sobre o link, sem clicar, para ver o endereço real.\n\nPara reportar, use o botão 'Reportar mensagem' do Outlook e apague o e-mail. Se você já clicou ou digitou a senha, troque a senha imediatamente e avise a equipe de segurança pelo chamado prioritário."
+  },
+  {
+    "id": "KB010",
+    "titulo": "Impressora não imprime ou documento fica na fila",
+    "categoria": "Impressão",
+    "texto": "Verifique se a impressora está ligada, com papel e sem mensagem de erro no visor. Atolamento de papel e falta de toner travam a fila de impressão.\n\nNo computador, abra Configurações, Impressoras e scanners, clique na impressora e abra a fila. Cancele todos os documentos e tente imprimir de novo.\n\nConfirme se você está mandando para a impressora certa do andar. As impressoras corporativas usam impressão segura: o documento só sai depois que você aproxima o crachá do leitor da impressora."
+  },
+  {
+    "id": "KB011",
+    "titulo": "Instalar uma impressora da rede",
+    "categoria": "Impressão",
+    "texto": "As impressoras corporativas são instaladas pelo servidor de impressão, sem precisar de CD ou download de driver.\n\nAbra Configurações, Impressoras e scanners e clique em 'Adicionar dispositivo'. Escolha a impressora do seu andar pelo nome que aparece na etiqueta do equipamento.\n\nSe a impressora não aparecer na lista, confira se você está na rede corporativa. A instalação de impressoras pessoais ou de uso doméstico em computadores da empresa não é permitida."
+  },
+  {
+    "id": "KB012",
+    "titulo": "Computador lento",
+    "categoria": "Hardware",
+    "texto": "Reinicie o computador, não apenas desligue a tela. Muitas atualizações só terminam depois de uma reinicialização completa.\n\nAbra o Gerenciador de Tarefas com Ctrl+Shift+Esc e veja quais programas usam mais memória e processador. Navegadores com dezenas de abas abertas costumam ser a causa.\n\nVerifique o espaço em disco. Com menos de 10% livre, o sistema fica lento. Apague arquivos da pasta Downloads e esvazie a lixeira. Se o computador tem mais de 4 anos ou continua lento depois disso, abra um chamado para avaliação do equipamento."
+  },
+  {
+    "id": "KB013",
+    "titulo": "Notebook não liga ou não carrega",
+    "categoria": "Hardware",
+    "texto": "Confira se a luz do carregador acende e teste outra tomada. Use sempre o carregador original do equipamento.\n\nSe o notebook não liga, segure o botão de energia por 15 segundos, solte e ligue de novo. Esse procedimento resolve travamentos em que a tela fica preta.\n\nSe a bateria não carrega ou o notebook desliga sozinho mesmo na tomada, abra um chamado de hardware informando o número de patrimônio que fica na etiqueta embaixo do equipamento."
+  },
+  {
+    "id": "KB014",
+    "titulo": "Monitor externo não exibe imagem",
+    "categoria": "Hardware",
+    "texto": "Confira se o cabo está bem encaixado nas duas pontas e se o monitor está na entrada correta, HDMI ou DisplayPort, pelo botão de menu do próprio monitor.\n\nNo notebook, pressione a tecla Windows junto com P e escolha 'Estender' ou 'Duplicar'.\n\nSe você usa uma dock station, desconecte o notebook da dock, aguarde 10 segundos e conecte novamente. Atualizações de driver de vídeo também resolvem muitos casos e são feitas pela central de software da empresa."
+  },
+  {
+    "id": "KB015",
+    "titulo": "Solicitar instalação de software",
+    "categoria": "Software",
+    "texto": "Os usuários não têm permissão de administrador e não conseguem instalar programas por conta própria.\n\nProgramas já homologados ficam disponíveis na Central de Software da empresa e podem ser instalados com um clique, sem abrir chamado.\n\nPara um programa que não está na Central, abra uma solicitação informando o nome do software, a finalidade e a aprovação do gestor. A equipe de segurança avalia a licença e os riscos antes da instalação, o que pode levar até 5 dias úteis."
+  },
+  {
+    "id": "KB016",
+    "titulo": "Programa trava ou fecha sozinho",
+    "categoria": "Software",
+    "texto": "Feche o programa pelo Gerenciador de Tarefas e abra de novo. Anote a mensagem de erro exata, se aparecer, porque ela ajuda muito no atendimento.\n\nVerifique se há atualizações pendentes na Central de Software e reinicie o computador.\n\nSe o problema acontece com um arquivo específico, teste outro arquivo para saber se o defeito está no programa ou no documento. Para o pacote Office, a opção 'Reparo rápido', em Aplicativos instalados, corrige a maioria das falhas."
+  },
+  {
+    "id": "KB017",
+    "titulo": "Recuperar arquivo apagado ou versão anterior",
+    "categoria": "Backup e arquivos",
+    "texto": "Arquivos apagados do OneDrive ficam na lixeira do OneDrive por 93 dias. Acesse o OneDrive pelo navegador, abra a Lixeira, selecione o arquivo e clique em Restaurar.\n\nPara voltar a uma versão anterior de um documento que foi sobrescrito, clique com o botão direito no arquivo e escolha 'Histórico de versões'.\n\nArquivos das pastas compartilhadas da rede têm backup diário. A restauração é feita pela equipe de infraestrutura: abra um chamado informando o caminho completo da pasta, o nome do arquivo e a data aproximada da versão desejada."
+  },
+  {
+    "id": "KB018",
+    "titulo": "Onde salvar arquivos de trabalho",
+    "categoria": "Backup e arquivos",
+    "texto": "Arquivos salvos apenas na área de trabalho ou na pasta Documentos do computador não têm backup. Se o disco falhar ou o notebook for perdido, eles não podem ser recuperados.\n\nSalve documentos pessoais de trabalho no OneDrive corporativo, que sincroniza automaticamente com a nuvem. Arquivos da equipe devem ficar na pasta compartilhada do departamento ou no Teams.\n\nNão use pen drive nem contas pessoais de nuvem para guardar dados da empresa. Pen drives são bloqueados por padrão nos computadores corporativos."
+  },
+  {
+    "id": "KB019",
+    "titulo": "OneDrive não sincroniza",
+    "categoria": "Backup e arquivos",
+    "texto": "Clique no ícone de nuvem do OneDrive perto do relógio. Um X vermelho indica erro de sincronização, e a mensagem explica o motivo.\n\nNomes de arquivo com caracteres especiais e caminhos muito longos impedem a sincronização. Renomeie o arquivo ou encurte o nome das pastas.\n\nSe o ícone mostrar 'Pausado', clique para retomar. Quando nada resolver, use a opção 'Redefinir' do OneDrive nas configurações. Os arquivos não são apagados: o programa apenas sincroniza tudo de novo, o que pode demorar algumas horas."
+  },
+  {
+    "id": "KB020",
+    "titulo": "Notebook perdido ou roubado",
+    "categoria": "Segurança",
+    "texto": "Comunique a perda imediatamente pelo chamado prioritário ou pelo telefone da central de serviços, a qualquer hora.\n\nA equipe de TI bloqueia o acesso do equipamento e da sua conta e pode apagar os dados remotamente. Os discos dos notebooks são criptografados, o que impede a leitura dos arquivos sem a senha.\n\nEm caso de roubo, registre um boletim de ocorrência e envie uma cópia para o seu gestor. Depois troque sua senha de rede, porque ela pode ter ficado salva em algum lugar do equipamento."
+  },
+  {
+    "id": "KB021",
+    "titulo": "Problemas de áudio ou câmera nas reuniões online",
+    "categoria": "Software",
+    "texto": "Antes de entrar na reunião, abra as configurações de dispositivos do aplicativo e escolha o fone e a câmera corretos. O aplicativo às vezes seleciona o alto-falante do monitor ou uma câmera desconectada.\n\nSe a câmera aparece preta, confira se a tampa de privacidade está aberta e se outro programa já está usando a câmera.\n\nSe as pessoas não ouvem você, verifique se o microfone não está mudo no próprio fone. Em notebooks, confira em Configurações, Privacidade, se o acesso ao microfone e à câmera está permitido para o aplicativo."
+  },
+  {
+    "id": "KB022",
+    "titulo": "Novo colaborador: primeiro acesso",
+    "categoria": "Acesso e senhas",
+    "texto": "No primeiro dia, o novo colaborador recebe o usuário e uma senha temporária pelo gestor. A senha temporária precisa ser trocada no primeiro login.\n\nDepois do primeiro acesso, configure a autenticação em dois fatores e instale os programas padrão pela Central de Software.\n\nOs acessos a sistemas específicos da área, como ERP e pastas do departamento, são pedidos pelo gestor com antecedência. Se algum acesso estiver faltando, o gestor deve abrir a solicitação indicando quais permissões são necessárias."
+  },
+  {
+    "id": "KB023",
+    "titulo": "Quando abrir um chamado para o nível 2",
+    "categoria": "Atendimento",
+    "texto": "O nível 1 resolve dúvidas de uso, senhas, configurações simples e problemas com solução documentada na base de conhecimento.\n\nO chamado deve ser escalado para o nível 2 quando a solução documentada não resolve, quando o problema afeta várias pessoas ao mesmo tempo, quando há suspeita de incidente de segurança ou quando é preciso acesso administrativo a servidores.\n\nAo escalar, registre o que já foi testado, as mensagens de erro, o patrimônio do equipamento e o impacto para o negócio. Um chamado bem descrito evita que o nível 2 repita os mesmos testes."
+  },
+  {
+    "id": "KB024",
+    "titulo": "Prioridade e prazo de atendimento dos chamados",
+    "categoria": "Atendimento",
+    "texto": "Os chamados são classificados em quatro prioridades. Crítica: serviço parado para toda a empresa, atendimento em até 1 hora. Alta: um departamento inteiro afetado, até 4 horas. Média: um usuário sem conseguir trabalhar, até 1 dia útil. Baixa: dúvidas e solicitações sem urgência, até 3 dias úteis.\n\nO prazo conta a partir da abertura do chamado. Informe o impacto real na descrição: isso ajuda a central de serviços a classificar corretamente.\n\nPara incidentes de segurança, como suspeita de vírus ou senha vazada, use sempre o chamado prioritário."
+  }
+]
