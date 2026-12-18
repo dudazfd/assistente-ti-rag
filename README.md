@@ -195,10 +195,11 @@ Antes de rodar, carregue as variáveis do `.env` no terminal, ou defina `GEMINI_
 
 ## 🧠 Aprendizados
 
-- [Ex.: A diferença prática entre buscar por palavras e por significado, medida em números]
-- [Ex.: Por que o RAG reduz alucinações e por que ainda assim é preciso um limiar de confiança]
-- [Ex.: Como avaliar um sistema de busca com acerto@k e MRR]
-- [Ex.: Ligação com o MVP de copiloto N1 da Squad Sherlock (Pulse Mais)]
+- **Medir antes de afirmar.** Eu esperava que os embeddings fossem melhores, mas só a avaliação mostrou quanto: o artigo certo passou a aparecer entre os 3 primeiros em 96% das perguntas, contra 67% da busca por palavras.
+- **Bom resultado na busca não garante boa resposta.** No caso "deixei meu notebook no táxi", o artigo certo veio em 2º lugar, mas o assistente usa o 1º e respondeu errado. Por isso a avaliação precisa olhar também a resposta final, não só o ranking.
+- **Um assistente confiável precisa saber dizer "não sei".** O limiar de confiança faz o sistema orientar a abertura de um chamado em vez de responder qualquer coisa com o artigo "menos pior", como aconteceu na pergunta sobre receita de bolo.
+- **Poucos exemplos, conclusões cautelosas.** Com 24 perguntas, cada erro muda o acerto em cerca de 4 pontos percentuais. Para decidir algo em produção, seria preciso um conjunto de teste bem maior.
+- **De onde veio a ideia.** O projeto nasceu do MVP de copiloto para suporte N1 que desenvolvi em squad no programa Pulse Mais. Aqui quis entender, na prática e sozinha, como funciona a parte de recuperação que sustenta esse tipo de assistente.
 
 ## 🗺️ Próximos passos
 
